@@ -1,0 +1,11 @@
+name: slow
+on:
+  workflow_dispatch:
+concurrency:
+  group: slow
+  cancel-in-progress: false
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 240

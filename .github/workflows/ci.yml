@@ -8,3 +8,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: echo "hello from ci"
+      - run: sleep 30
+      - name: Create a 2 MB file
+        run: head -c 2000000 /dev/urandom > big.bin
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out-${{ github.run_id }}
+          path: big.bin
+      - uses: actions/cache@v4
+        with:
+          path: big.bin
+          key: big-${{ github.sha }}
