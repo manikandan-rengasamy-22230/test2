@@ -1,0 +1,32 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      production:
+        description: Production deploy result
+        type: choice
+        options: [success, fail]
+        default: success
+      staging:
+        description: Staging deploy result
+        type: choice
+        options: [success, fail]
+        default: success
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - run: |
+          echo "deploying to staging"
+          [ "${{ inputs.staging }}" = "success" ] || exit 1
+
+  deploy-production:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: |
+          echo "deploying to production"
+          [ "${{ inputs.production }}" = "success" ] || exit 1
